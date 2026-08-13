@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design tokens from the approved prototype. Mirrored in tailwind.config.ts. */
+:root {
+  --indigo: #1e2f55;
+  --teal: #0b6b5d;
+  --amber: #9a5a0b;
+  --paper: #f6f8fa;
+  --ink: #1a2333;
+  --radius-card: 12px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-paper font-body text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading text-indigo;
+    text-wrap: balance;
+  }
+
+  /* Prototype focus treatment: visible teal ring, never removed. */
+  :focus-visible {
+    outline: 2px solid var(--teal);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background-color: #0b6b5d;
+    color: #ffffff;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Mono uppercase kicker labels, used across all sections. */
+  .kicker {
+    @apply font-mono text-xs uppercase tracking-[0.18em] text-teal;
+  }
+
+  .card {
+    @apply rounded-card border border-line bg-white shadow-card transition-shadow duration-200;
+  }
+
+  .card-hover {
+    @apply hover:shadow-card-hover;
+  }
+
+  /* 48px minimum tap targets for interactive elements. */
+  .tap-target {
+    @apply inline-flex min-h-12 items-center justify-center;
+  }
+
+  .btn-primary {
+    @apply tap-target rounded-pill bg-teal px-6 font-heading text-sm font-medium text-white transition-colors duration-200 hover:bg-teal-soft;
+  }
+
+  .btn-secondary {
+    @apply tap-target rounded-pill border border-indigo px-6 font-heading text-sm font-medium text-indigo transition-colors duration-200 hover:bg-indigo hover:text-white;
+  }
+
+  .field {
+    @apply w-full rounded-lg border border-line bg-white px-4 py-3 text-base text-ink placeholder:text-muted/70;
+  }
+
+  .field-label {
+    @apply mb-2 block font-mono text-xs uppercase tracking-[0.14em] text-muted;
+  }
+}
