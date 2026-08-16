@@ -1,7 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { CATEGORIES, SITE } from "@/lib/site";
+import { INQUIRY_TOPICS, SITE } from "@/lib/site";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
@@ -160,9 +160,9 @@ export default function InquiryForm() {
             <option value="" disabled>
               Select a practice area
             </option>
-            {CATEGORIES.map((category) => (
-              <option key={category} value={category}>
-                {category}
+            {INQUIRY_TOPICS.map((topic) => (
+              <option key={topic} value={topic}>
+                {topic}
               </option>
             ))}
             <option value="Other">Other</option>

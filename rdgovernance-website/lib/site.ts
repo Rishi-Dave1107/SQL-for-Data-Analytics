@@ -35,6 +35,14 @@ export const CATEGORIES = [
 
 export type Category = (typeof CATEGORIES)[number];
 
+/**
+ * Topics offered on the inquiry form. Extends the practice areas with
+ * cross-cutting engagement types that are not article categories.
+ * "Data & AI Risk" spans data risk management (DCAM, BCBS 239), data
+ * quality risk, and AI risk management (NIST AI RMF, EU AI Act, MRM).
+ */
+export const INQUIRY_TOPICS = [...CATEGORIES, "Data & AI Risk"] as const;
+
 export const CREDENTIALS = [
   {
     code: "CDMP",
