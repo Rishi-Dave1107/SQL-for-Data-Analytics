@@ -33,12 +33,36 @@ interface FeedSource {
 const googleNews = (query: string) =>
   `https://news.google.com/rss/search?q=${encodeURIComponent(query)}&hl=en-US&gl=US&ceid=US:en`;
 
+/**
+ * Sources are a mix of native RSS feeds and Google News queries scoped to
+ * institutions that publish no public RSS of their own (Gartner, DAMA,
+ * OECD). Scoped queries return that organization's public headlines with
+ * the organization as the source label.
+ */
 const FEED_SOURCES: FeedSource[] = [
+  // DATA MANAGEMENT
   { url: "https://www.dataversity.net/feed/", label: "DATAVERSITY", tab: "data-management" },
   { url: "https://tdan.com/feed", label: "TDAN.com", tab: "data-management" },
+  {
+    url: googleNews('site:gartner.com data OR analytics OR governance'),
+    label: "Gartner",
+    tab: "data-management",
+  },
+  {
+    url: googleNews('"DAMA International" OR "DAMA-DMBOK" OR site:dama.org'),
+    label: "DAMA",
+    tab: "data-management",
+  },
   { url: googleNews('"data governance"'), label: "Google News", tab: "data-management" },
+  // AI GOVERNANCE
   { url: "https://iapp.org/feed/", label: "IAPP", tab: "ai-governance" },
   { url: "https://www.nist.gov/news-events/news/rss.xml", label: "NIST", tab: "ai-governance" },
+  { url: "https://www.edpb.europa.eu/feed/news_en", label: "EDPB", tab: "ai-governance" },
+  {
+    url: googleNews('site:oecd.org "artificial intelligence" OR "AI policy"'),
+    label: "OECD",
+    tab: "ai-governance",
+  },
   { url: googleNews('"AI governance"'), label: "Google News", tab: "ai-governance" },
   { url: googleNews('"EU AI Act"'), label: "Google News", tab: "ai-governance" },
 ];
@@ -84,6 +108,30 @@ function dedupe(items: WireItem[]): WireItem[] {
   });
 }
 
+/**
+ * Pick up to `limit` items, at most `perSource` per source label, so a
+ * single high-volume feed cannot crowd out the institutional sources.
+ * Falls back to filling remaining slots without the cap.
+ */
+function diversify(items: WireItem[], limit: number, perSource = 2): WireItem[] {
+  const counts = new Map<string, number>();
+  const picked: WireItem[] = [];
+  for (const item of items) {
+    if (picked.length >= limit) break;
+    const used = counts.get(item.source) ?? 0;
+    if (used >= perSource) continue;
+    counts.set(item.source, used + 1);
+    picked.push(item);
+  }
+  if (picked.length < limit) {
+    for (const item of items) {
+      if (picked.length >= limit) break;
+      if (!picked.includes(item)) picked.push(item);
+    }
+  }
+  return picked;
+}
+
 /** Fetch all sources, tolerate per-feed failures, cap items per tab. */
 export async function getWireData(): Promise<WireData> {
   const results = await Promise.allSettled(FEED_SOURCES.map(fetchSource));
@@ -104,12 +152,12 @@ export async function getWireData(): Promise<WireData> {
   });
 
   return {
-    dataManagement: dedupe(byTab["data-management"].sort(newestFirst)).slice(
-      0,
+    dataManagement: diversify(
+      dedupe(byTab["data-management"].sort(newestFirst)),
       MAX_ITEMS_PER_TAB,
     ),
-    aiGovernance: dedupe(byTab["ai-governance"].sort(newestFirst)).slice(
-      0,
+    aiGovernance: diversify(
+      dedupe(byTab["ai-governance"].sort(newestFirst)),
       MAX_ITEMS_PER_TAB,
     ),
     failedSources,

@@ -62,6 +62,16 @@ export const CREDENTIALS = [
     issuer: "Informatica",
   },
   {
+    code: "Ataccama ONE",
+    name: "Ataccama ONE Certified",
+    issuer: "Ataccama",
+  },
+  {
+    code: "PSPO",
+    name: "Professional Scrum Product Owner (PSPO)",
+    issuer: "Scrum.org",
+  },
+  {
     code: "MBA",
     name: "Master of Business Administration",
     issuer: "Hult International Business School",
