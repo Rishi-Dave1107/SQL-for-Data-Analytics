@@ -47,19 +47,39 @@ const FRAMEWORKS = [
 const PLATFORMS = [
   {
     name: "Collibra",
-    detail: "Expert Level III certified. Operating model design, workflows, catalog and lineage rollouts.",
+    detail:
+      "A full data intelligence platform in the cloud: catalog, business glossary, policy and workflow engine, lineage, data quality and observability, and AI governance for model and use-case oversight.",
+    fit: "Large enterprises that want one platform to run the whole governance operating model, with workflows that enforce it.",
   },
   {
     name: "Microsoft Purview",
-    detail: "SC-5003 certified. Unified catalog, classification, and governance across the Microsoft estate.",
+    detail:
+      "Unified governance and compliance across the Microsoft estate: automated scanning and classification, a unified catalog, sensitivity labels, and policy that extends from Azure into Microsoft 365.",
+    fit: "Organizations standardized on Azure and Microsoft 365 that want governance close to where their data already lives.",
   },
   {
-    name: "Informatica",
-    detail: "IDQ Expert III certified. Data quality rules, profiling and remediation at enterprise scale.",
+    name: "Informatica IDMC",
+    detail:
+      "The Intelligent Data Management Cloud: governance and catalog (CDGC), industry-leading data quality (CDQ), master data management, integration and a data marketplace, with AI-driven automation throughout.",
+    fit: "Enterprises that want governance, quality, MDM and integration from a single vendor at serious scale.",
   },
   {
-    name: "Cloud data platforms",
-    detail: "Governance patterns applied across Azure, AWS and modern warehouse and lakehouse stacks.",
+    name: "Ataccama ONE",
+    detail:
+      "Data quality, observability, catalog and master data management unified in one AI-powered platform, with rule automation that takes quality from manual profiling to continuous monitoring.",
+    fit: "Teams that want quality-led governance and a fast path from profiling to automated remediation.",
+  },
+  {
+    name: "Alation",
+    detail:
+      "The catalog that made catalogs mainstream: search-first data discovery, behavioral intelligence that learns from real usage, active metadata and a governance app built on top of adoption.",
+    fit: "Analytics-driven organizations where self-service adoption of trusted data is the priority.",
+  },
+  {
+    name: "Databricks & Snowflake",
+    detail:
+      "Governance built into the platform itself: Unity Catalog on Databricks and Horizon on Snowflake bring access control, lineage, tagging and discovery natively to the lakehouse and warehouse.",
+    fit: "The foundation layer. Pair with an enterprise catalog when governance has to span more than one platform.",
   },
 ];
 
@@ -131,17 +151,25 @@ export default async function HomePage() {
       <section aria-labelledby="platforms-heading" className="mx-auto max-w-wrap px-4 py-14 sm:px-6 md:py-18">
         <p className="kicker">Platform ecosystem</p>
         <h2 id="platforms-heading" className="mt-2 text-3xl font-semibold">
-          Certified where the work gets done.
+          Know the tools. Pick for fit, not fashion.
         </h2>
         <p className="mt-3 max-w-2xl text-muted">
-          Strategy only counts when it lands in the tools your teams use every
-          day. I implement governance where it runs.
+          Every platform below can govern data. The difference is what they
+          are best at and who they are built for. I work across the ecosystem
+          and help you choose and implement the stack that fits your estate,
+          not the one with the loudest booth.
         </p>
-        <div className="mt-8 grid gap-5 sm:grid-cols-2">
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {PLATFORMS.map((platform) => (
-            <article key={platform.name} className="card card-hover p-6">
+            <article key={platform.name} className="card card-hover flex flex-col p-6">
               <h3 className="text-lg font-semibold">{platform.name}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted">{platform.detail}</p>
+              <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{platform.detail}</p>
+              <p className="mt-4 border-t border-line pt-3 text-sm leading-relaxed">
+                <span className="font-mono text-xs uppercase tracking-[0.14em] text-teal">
+                  Best fit{" "}
+                </span>
+                <span className="text-ink">{platform.fit}</span>
+              </p>
             </article>
           ))}
         </div>
