@@ -1,4 +1,5 @@
 import Link from "next/link";
+import FlipCard from "@/components/FlipCard";
 import GovernanceWire from "@/components/GovernanceWire";
 import HeroCatalogCard from "@/components/HeroCatalogCard";
 import InquiryForm from "@/components/InquiryForm";
@@ -122,11 +123,26 @@ export default async function HomePage() {
         </h2>
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {PILLARS.map((pillar, i) => (
-            <article key={pillar.title} className="card card-hover p-6">
-              <p className="font-mono text-xs text-muted">{String(i + 1).padStart(2, "0")}</p>
-              <h3 className="mt-2 text-lg font-semibold">{pillar.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted">{pillar.body}</p>
-            </article>
+            <FlipCard
+              key={pillar.title}
+              front={
+                <>
+                  <p className="font-mono text-xs text-muted">{String(i + 1).padStart(2, "0")}</p>
+                  <h3 className="mt-2 flex-1 text-xl font-semibold">{pillar.title}</h3>
+                  <p className="mt-6 font-mono text-xs uppercase tracking-[0.14em] text-teal">
+                    Flip for details
+                  </p>
+                </>
+              }
+              back={
+                <>
+                  <p className="font-mono text-xs uppercase tracking-[0.14em] text-teal-tint">
+                    {pillar.title}
+                  </p>
+                  <p className="mt-3 flex-1 text-sm leading-relaxed text-white/90">{pillar.body}</p>
+                </>
+              }
+            />
           ))}
         </div>
       </section>
@@ -161,16 +177,31 @@ export default async function HomePage() {
         </p>
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {PLATFORMS.map((platform) => (
-            <article key={platform.name} className="card card-hover flex flex-col p-6">
-              <h3 className="text-lg font-semibold">{platform.name}</h3>
-              <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{platform.detail}</p>
-              <p className="mt-4 border-t border-line pt-3 text-sm leading-relaxed">
-                <span className="font-mono text-xs uppercase tracking-[0.14em] text-teal">
-                  Best fit{" "}
-                </span>
-                <span className="text-ink">{platform.fit}</span>
-              </p>
-            </article>
+            <FlipCard
+              key={platform.name}
+              front={
+                <>
+                  <h3 className="flex-1 text-xl font-semibold">{platform.name}</h3>
+                  <p className="mt-6 font-mono text-xs uppercase tracking-[0.14em] text-teal">
+                    Flip for details
+                  </p>
+                </>
+              }
+              back={
+                <>
+                  <p className="font-mono text-xs uppercase tracking-[0.14em] text-teal-tint">
+                    {platform.name}
+                  </p>
+                  <p className="mt-3 text-sm leading-relaxed text-white/90">{platform.detail}</p>
+                  <p className="mt-4 border-t border-white/15 pt-3 text-sm leading-relaxed">
+                    <span className="font-mono text-xs uppercase tracking-[0.14em] text-teal-tint">
+                      Best fit{" "}
+                    </span>
+                    <span className="text-white/90">{platform.fit}</span>
+                  </p>
+                </>
+              }
+            />
           ))}
         </div>
       </section>
